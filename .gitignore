@@ -1,0 +1,19 @@
+# Compiled binaries
+a.out
+pa1
+pa2
+pa3
+pa4
+pa5
+pa6
+pa7
+*.o
+*.out
+
+# macOS
+.DS_Store
+
+# Editor files
+.vscode/
+*.swp
+*~

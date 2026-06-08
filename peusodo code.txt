@@ -1,0 +1,69 @@
+
+Main:
+- Allocate gates pointer array for `input_gates`. (pre-allocate for 10 pointers)
+- Allocate gates pointer array for `output_gates`. (pre-allocate for 10 pointers)
+- Allocate gates pointer array for `other_gates`. (pre-allocate for 10 pointers)
+- open circuit.txt
+- Loop until EOF:
+    - read a line. extract 3 strings
+    - if the first string is `GATE`
+    - call `create_gate`
+    - if the first string is `CONNECTION`
+    - call `create_connection`
+- close circuit.txt
+- open input.txt
+- Loop unti`l EOF:
+    - call `reset_gates`
+    - read a line. extract 1s and 0s in the given order
+    - define input_values
+    - store the extracted values in `input_values`.
+    - Loop until the end of `input_values`.
+        - assign an input value to an input gate in `input_gates`.
+    - define `output_values`
+    - Loop until the end of `output_gates`
+        - call `evaluate` for a gate in `output_gates`
+        - store return value in output_values`
+    - print `output_gates`
+- close input.txt
+reset_gates:
+- Loop input_gates, other_gates and output_gates:
+    set `evaluated` to FALSE
+evaluate:
+ - if `evaluated` return `output`
+ - if type `INPUT` return input_value assigned
+ - define input_values
+ - Loop until the end of input_gates:
+    - call evaluate for an input gate
+    - store the return value in `input_values`
+ - set `output` to the return value of characteristic_function which takes `input_values`
+ - set `evaluated` to TRUE
+ - return `output`
+create_gate:
+ - dynamically allocate a gate struct
+ - if it is an input gate, store the address in `input_gates`
+    - if `input_gates` is full, reallocate it with twice the previous size
+    - copy the contents to the new allocation
+    - free the old allocation
+ - if it is an output gate, store the address in `output_gates`
+    - if `output_gates` is full, reallocate it with twice the previous size
+    - copy the contents to the new allocation
+    - free the old allocation
+ - if it is another type of gate, store the address in `other_gates`
+    - if `other_gates` is full, reallocate it with twice the previous size
+    - copy the contents to the new allocation
+    - free the old allocation
+ - Store the name of the gate in the struct.
+create_connection:
+ - Loop until the end of `output_gates`:
+    - find a <to_gate> by trying to match the name component.
+    - if <to_gate> gate is not found in `output_gates:
+        - Loop until the end of `other_gates`:
+            - find a <to_gate> by trying to match the name component.
+ - <to_gate> string is found in struct instance `to_gate`
+ - Loop until the end of `input_gates`:
+    - find a <from_gate> by trying to match the name component.
+    - if <from_gate> gate is not found in `input_gates:
+        - Loop until the end of `other_gates`:
+            - find a <from_gate> by trying to match the name component.
+ - <from_gate> string is found in struct instance `from_gate`
+ - store the address of `from_gate` in the `input_gates` array of `to_gate`
